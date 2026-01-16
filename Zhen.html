@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zhenit UI Docs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-main: #0a0a16;
+  --bg-card: #121124;
+  --text-primary: #eaeaff;
+  --text-secondary: #a8a8c2;
+  --accent: #c99cff;
+  --border: rgba(255,255,255,0.08);
+  --radius: 12px;
+  --transition: 0.25s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* LAYOUT */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 280px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar .logo {
+  font-size: 24px;
+  font-weight: 700;
+  padding: 24px;
+  text-align: center;
+  color: var(--accent);
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 12px 20px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+  border-left: 3px solid transparent;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: rgba(201,156,255,0.1);
+  color: var(--text-primary);
+  border-left-color: var(--accent);
+}
+
+.main-content {
+  flex: 1;
+  padding: 48px;
+  overflow-y: auto;
+  max-width: 960px;
+  margin: auto;
+}
+
+/* SECTION */
+section {
+  margin-bottom: 96px;
+}
+
+h1 {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+p {
+  margin-bottom: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* HERO */
+.hero {
+  padding: 32px;
+  background: linear-gradient(120deg, rgba(201,156,255,0.15), rgba(0,0,0,0));
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 60px;
+}
+
+/* FEATURE GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+.card {
+  background: var(--bg-card);
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.card:hover {
+  transform: translateY(-4px);
+  background: rgba(201,156,255,0.06);
+}
+
+/* CODE BLOCK */
+pre {
+  background: #090916;
+  padding: 18px;
+  border-radius: var(--radius);
+  position: relative;
+  border: 1px solid var(--border);
+  margin-top: 18px;
+  overflow-x: auto;
+}
+
+code {
+  font-size: 14px;
+  color: #b8eaff;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--accent);
+  border: none;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.copy-btn:hover {
+  opacity: .85;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+  .sidebar{display:none}
+  .main-content {padding:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="logo">⚡ Zhenit</div>
+    <nav class="nav">
+      <a href="#welcome" class="active">Welcome</a>
+      <a href="#install">Install</a>
+      <a href="#boot">Boot</a>
+      <a href="#window">Window</a>
+      <a href="#tab">Tabs</a>
+      <a href="#components">Components</a>
+      <a href="#rules">Rules</a>
+      <a href="#creator">Creator</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- Welcome -->
+    <section id="welcome">
+      <div class="hero">
+        <h1>Zhenit UI Documentation</h1>
+        <p>Modern, flexible, and beautiful UI library for Roblox. Inspired by WindUI but redesigned for Zhenit identity.</p>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section id="install">
+      <h2>🚀 Installation</h2>
+      <p>Host the library and use the loader below.</p>
+      <pre><button class="copy-btn">Copy</button><code>https://yourcdn.com/zhenit.lua</code></pre>
+    </section>
+
+    <!-- Boot -->
+    <section id="boot">
+      <h2>⚡ Boot Library</h2>
+      <pre><button class="copy-btn">Copy</button><code>local Zhenit = loadstring(game:HttpGet("https://yourcdn.com/zhenit.lua"))()</code></pre>
+    </section>
+
+    <!-- Window -->
+    <section id="window">
+      <h2>🪟 Create Window</h2>
+      <pre><button class="copy-btn">Copy</button><code>local Window = Zhenit:MakeWindow({ Name = "Zhenit Hub", Logo = "home" })</code></pre>
+    </section>
+
+    <!-- Tabs -->
+    <section id="tab">
+      <h2>📂 Create Tabs</h2>
+      <pre><button class="copy-btn">Copy</button><code>local MainTab = Window:MakeTab({ Name = "Main", Icon = "bolt" })</code></pre>
+    </section>
+
+    <!-- Components -->
+    <section id="components">
+      <h2>🧩 Components</h2>
+      <h3>Button</h3>
+      <pre><button class="copy-btn">Copy</button><code>MainTab:AddButton({ Name = "Test", Callback = function() print("Test") end })</code></pre>
+      <h3>Toggle</h3>
+      <pre><button class="copy-btn">Copy</button><code>MainTab:AddToggle({ Name = "God Mode", Default = false, Callback = function(s) print(s) end })</code></pre>
+      <h3>Slider</h3>
+      <pre><button class="copy-btn">Copy</button><code>MainTab:AddSlider({ Name = "Speed", Min = 10, Max = 200, Default = 50, Callback = function(v) print(v) end })</code></pre>
+    </section>
+
+    <!-- Rules -->
+    <section id="rules">
+      <h2>📜 Rules</h2>
+      <p>Follow these to keep Zhenit community-positive:</p>
+      <ul>
+        <li>Use `local Zhenit` for boot.</li>
+        <li>Variable names can be customized.</li>
+        <li>Do not modify core unless you know what you’re doing.</li>
+        <li>Do not claim library as your own.</li>
+        <li>Respect creators and contributors.</li>
+      </ul>
+    </section>
+
+    <!-- Creator -->
+    <section id="creator">
+      <h2>🛠 Creator Snippet</h2>
+      <p>Generate snippets automatically:</p>
+      <label>Tab Name</label>
+      <input id="tabName" placeholder="Main Tab">
+      <label>Action Name</label>
+      <input id="actionText" placeholder="Button Text">
+      <button onclick="genSnippet()">Generate Snippet</button>
+      <pre><button class="copy-btn">Copy</button><code id="snippetOutput"></code></pre>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// Copy Code
+document.querySelectorAll(".copy-btn").forEach(btn=>{
+  btn.onclick = ()=>{
+    const code = btn.nextElementSibling.innerText;
+    navigator.clipboard.writeText(code);
+    btn.innerText = "Copied!";
+    setTimeout(()=>btn.innerText="Copy",1000);
+  };
+});
+
+// Navigation Highlight
+const links = document.querySelectorAll(".nav a");
+window.addEventListener("scroll",()=>{
+  let current = "";
+  document.querySelectorAll("section").forEach(sec=>{
+    if(window.scrollY >= sec.offsetTop - 80){
+      current = sec.id;
+    }
+  });
+  links.forEach(l=>{
+    l.classList.toggle("active", l.getAttribute("href")==="#"+current);
+  });
+});
+
+// Generator
+function genSnippet(){
+  const t = document.getElementById("tabName").value.trim() || "Main";
+  const a = document.getElementById("actionText").value.trim() || "Action";
+  document.getElementById("snippetOutput").innerText =
+`local ${t}Tab = Window:MakeTab({
+  Name = "${t}",
+  Icon = "home"
+})
+
+${t}Tab:AddButton({
+  Name = "${a}",
+  Callback = function()
+    print("${a}")
+  end
+})`;
+}
+</script>
+
+</body>
+</html>
